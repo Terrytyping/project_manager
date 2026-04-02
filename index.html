@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exhibition Booth Project Management System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    header {
+      background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+      color: white;
+      padding: 30px 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .tabs {
+      display: flex;
+      background: #f8f9fa;
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 18px;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #495057;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.active {
+      color: #2c3e50;
+      border-bottom: 3px solid #2c3e50;
+      background: rgba(44, 62, 80, 0.05);
+    }
+
+    .tab-btn:hover:not(.active) {
+      color: #2c3e50;
+      background: rgba(44, 62, 80, 0.03);
+    }
+
+    .tab-content {
+      padding: 40px;
+      display: none;
+    }
+
+    .tab-content.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-content h2 {
+      color: #2c3e50;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      border: 1px solid #ced4da;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2c3e50;
+      box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #1a252f;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    #projectList, #materialList, #supplierList, #quoteList {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      min-height: 100px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header {
+        padding: 20px 15px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .tabs {
+        flex-direction: column;
+      }
+
+      .tab-content {
+        padding: 25px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Exhibition Booth Project Management System</h1>
+      <p>Projects · Materials · Suppliers · Inquiry & Procurement · Construction Tracking</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="project">Project Management</button>
+      <button class="tab-btn" data-tab="material">Material List</button>
+      <button class="tab-btn" data-tab="supplier">Suppliers</button>
+      <button class="tab-btn" data-tab="quote">Inquiry & Procurement</button>
+    </div>
+
+    <!-- Project Management -->
+    <div class="tab-content show" id="project">
+      <h2>Create Booth Project</h2>
+      <div class="form-grid">
+        <input type="text" id="projectName" placeholder="Project Name">
+        <input type="text" id="projectExpo" placeholder="Exhibition / Location">
+      </div>
+      <button onclick="addProject()">Save Project</button>
+      <div id="projectList"></div>
+    </div>
+
+    <!-- Material List -->
+    <div class="tab-content" id="material">
+      <h2>Material List</h2>
+      <div class="form-grid">
+        <select id="materialProject"></select>
+        <input type="text" id="materialName" placeholder="Material Name">
+        <input type="text" id="materialSpec" placeholder="Specification / Quantity">
+      </div>
+      <button onclick="addMaterial()">Add Material</button>
+      <div id="materialList"></div>
+    </div>
+
+    <!-- Supplier Management -->
+    <div class="tab-content" id="supplier">
+      <h2>Supplier Management</h2>
+      <div class="form-grid">
+        <input type="text" id="supplierName" placeholder="Supplier Name">
+        <input type="text" id="supplierContact" placeholder="Contact Person / Phone">
+        <input type="text" id="supplierGoods" placeholder="Main Materials">
+      </div>
+      <button onclick="addSupplier()">Save Supplier</button>
+      <div id="supplierList"></div>
+    </div>
+
+    <!-- Inquiry & Procurement -->
+    <div class="tab-content" id="quote">
+      <h2>Inquiry & Quotation & Procurement</h2>
+      <div class="form-grid">
+        <select id="quoteProject"></select>
+        <select id="quoteMaterial"></select>
+        <select id="quoteSupplier"></select>
+        <input type="number" id="quotePrice" placeholder="Quotation (CNY)">
+        <select id="quoteStatus">
+          <option>Pending Inquiry</option>
+          <option>Quoted</option>
+          <option>Procured</option>
+          <option>Received</option>
+          <option>Construction Completed</option>
+        </select>
+      </div>
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 15px;">
+        <button onclick="addQuote()">Save Record</button>
+        <button onclick="nextStatus()">Next Status</button>
+      </div>
+      <div id="quoteList"></div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+  <script>
+    // Tab switching logic
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        tabBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        // Hide all content
+        tabContents.forEach(content => content.classList.remove('show'));
+        // Show target content
+        const targetTab = btn.getAttribute('data-tab');
+        document.getElementById(targetTab).classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
